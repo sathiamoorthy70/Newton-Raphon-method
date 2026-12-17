@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newton-Raphson Learning Module</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #173b69;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+h2 {
+    color: #173b69;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #2563eb;
+}
+
+.formula {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 16px;
+    margin: 15px 0;
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px 3px;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #173b69;
+}
+
+.reset {
+    background: #64748b;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #dbeafe;
+}
+
+.result {
+    background: #dcfce7;
+    color: #166534;
+    padding: 14px;
+    border-radius: 6px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.question {
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.option {
+    display: block;
+    margin: 9px 0;
+    cursor: pointer;
+}
+
+.option input {
+    width: auto;
+    margin-right: 8px;
+}
+
+.feedback {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.correct {
+    color: #15803d;
+}
+
+.wrong {
+    color: #dc2626;
+}
+
+footer {
+    background: #173b69;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+@media(max-width:600px) {
+    section {
+        padding: 15px;
+    }
+
+    .formula {
+        font-size: 17px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Newton-Raphson Method</h1>
+    <p>Interactive Learning Module | Numerical Methods</p>
+</header>
+
+<div class="container">
+
+<!-- LEARNING OUTCOMES -->
+<section>
+<h2>1. Learning Outcomes</h2>
+
+<p>By the end of this learning module, students will be able to:</p>
+
+<ul>
+<li>Understand the Newton-Raphson method.</li>
+<li>Identify a function and its derivative.</li>
+<li>Apply the Newton-Raphson iteration formula.</li>
+<li>Calculate successive approximations.</li>
+<li>Evaluate convergence and accuracy.</li>
+<li>Solve nonlinear equations using numerical methods.</li>
+</ul>
+</section>
+
+<!-- LEARNING SOURCE -->
+<section>
+<h2>2. Learning Source</h2>
+
+<h3>Introduction</h3>
+
+<p>
+The Newton-Raphson method is an iterative numerical technique
+used to find approximate roots of nonlinear equations.
+</p>
+
+<p>A root of an equation satisfies:</p>
+
+<div class="formula">
+f(x) = 0
+</div>
+
+<h3>Newton-Raphson Formula</h3>
+
+<div class="formula">
+x(n+1) = x(n) - f(x(n)) / f'(x(n))
+</div>
+
+<p>Where:</p>
+
+<ul>
+<li>x(n): Current approximation.</li>
+<li>x(n+1): Next approximation.</li>
+<li>f(x): Given function.</li>
+<li>f'(x): First derivative of the function.</li>
+</ul>
+
+<h3>Procedure</h3>
+
+<ol>
+<li>Express the equation as f(x) = 0.</li>
+<li>Differentiate the function.</li>
+<li>Choose an initial approximation.</li>
+<li>Substitute values into the iteration formula.</li>
+<li>Calculate successive approximations.</li>
+<li>Stop when the required accuracy is achieved.</li>
+</ol>
+</section>
+
+<!-- WORKED EXAMPLE -->
+<section>
+<h2>3. Worked Example</h2>
+
+<p><strong>Problem:</strong> Find the square root of 2 using the
+Newton-Raphson method.</p>
+
+<p>Step 1: Form the equation.</p>
+
+<div class="formula">x² - 2 = 0</div>
+
+<p>Therefore:</p>
+
+<div class="formula">f(x) = x² - 2</div>
+
+<p>Step 2: Differentiate.</p>
+
+<div class="formula">f'(x) = 2x</div>
+
+<p>Step 3: Apply the Newton-Raphson formula.</p>
+
+<div class="formula">
+x(n+1) = x(n) - (x(n)² - 2) / 2x(n)
+</div>
+
+<p>Step 4: Simplify.</p>
+
+<div class="formula">
+x(n+1) = ½ [x(n) + 2/x(n)]
+</div>
+
+<p>Step 5: Take the initial approximation x(0) = 1.5.</p>
+
+<table>
+<thead>
+<tr>
+<th>Iteration</th>
+<th>Approximation</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>x(0)</td><td>1.500000</td></tr>
+<tr><td>x(1)</td><td>1.416667</td></tr>
+<tr><td>x(2)</td><td>1.414216</td></tr>
+<tr><td>x(3)</td><td>1.414214</td></tr>
+</tbody>
+</table>
+
+<div class="result">
+Final Answer: √2 ≈ 1.4142
+</div>
+</section>
+
+<!-- INTERACTIVE CALCULATOR -->
+<section>
+<h2>4. Interactive Newton-Raphson Calculator</h2>
+
+<p>
+Calculate the square root of a positive number using
+Newton-Raphson iterations.
+</p>
+
+<div class="formula">
+f(x) = x² - a
+</div>
+
+<label>Enter value of a:</label>
+<input type="number" id="a" value="2" min="0.000001"
+step="any">
+
+<label>Enter initial approximation (x0):</label>
+<input type="number" id="x0" value="1.5" min="0.000001"
+step="any">
+
+<label>Number of iterations:</label>
+<select id="iterations">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4" selected>4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+</select>
+
+<button onclick="calculate()">Calculate</button>
+<button class="reset" onclick="resetCalculator()">Reset</button>
+
+<div id="calcResult" aria-live="polite"></div>
+</section>
+
+<!-- PRACTICE ACTIVITY -->
+<section>
+<h2>5. Practice Activities</h2>
+
+<p>Try solving the following equations:</p>
+
+<ol>
+<li>Find the root of x² - 9 = 0, starting with x0 = 2.</li>
+<li>Find the root of x² - 5 = 0, starting with x0 = 2.</li>
+<li>Solve x³ - x - 2 = 0, starting with x0 = 1.5.</li>
+</ol>
+
+<p>
+Use the calculator for the first two problems. For the third
+problem, apply the general Newton-Raphson formula manually.
+</p>
+</section>
+
+<!-- QUIZ -->
+<section>
+<h2>6. Assessment Quiz</h2>
+
+<p>Answer all five questions and click Submit Quiz.</p>
+
+<form id="quizForm">
+
+<div class="question">
+<p><strong>1. Which is the correct Newton-Raphson formula?</strong></p>
+
+<label class="option">
+<input type="radio" name="q1" value="A">
+A. x(n+1) = x(n) - f(x(n))/f'(x(n))
+</label>
+
+<label class="option">
+<input type="radio" name="q1" value="B">
+B. x(n+1) = x(n) + f(x(n))/f'(x(n))
+</label>
+
+<label class="option">
+<input type="radio" name="q1" value="C">
+C. x(n+1) = f(x(n))/f'(x(n))
+</label>
+
+<label class="option">
+<input type="radio" name="q1" value="D">
+D. x(n+1) = x(n) - f'(x(n))/f(x(n))
+</label>
+<div id="feedback1" class="feedback"></div>
+</div>
+
+<div class="question">
+<p><strong>2. For f(x) = x² - 3 and x0 = 2,
+what is x1?</strong></p>
+
+<label class="option">
+<input type="radio" name="q2" value="A">
+A. 1.7500
+</label>
+
+<label class="option">
+<input type="radio" name="q2" value="B">
+B. 1.5000
+</label>
+
+<label class="option">
+<input type="radio" name="q2" value="C">
+C. 2.2500
+</label>
+
+<label class="option">
+<input type="radio" name="q2" value="D">
+D. 1.2500
+</label>
+<div id="feedback2" class="feedback"></div>
+</div>
+
+<div class="question">
+<p><strong>3. The Newton-Raphson method uses the derivative
+of a function to calculate successive approximations.</strong></p>
+
+<label class="option">
+<input type="radio" name="q3" value="true">
+True
+</label>
+
+<label class="option">
+<input type="radio" name="q3" value="false">
+False
+</label>
+<div id="feedback3" class="feedback"></div>
+</div>
+
+<div class="question">
+<p><strong>4. Select all correct statements about the
+Newton-Raphson method.</strong></p>
+
+<label class="option">
+<input type="checkbox" name="q4" value="A">
+A. It is an iterative numerical method.
+</label>
+
+<label class="option">
+<input type="checkbox" name="q4" value="B">
+B. The derivative must be nonzero at each iteration.
+</label>
+
+<label class="option">
+<input type="checkbox" name="q4" value="C">
+C. It always converges for every initial approximation.
+</label>
+
+<label class="option">
+<input type="checkbox" name="q4" value="D">
+D. It does not require a derivative.
+</label>
+<div id="feedback4" class="feedback"></div>
+</div>
+
+<div class="question">
+<p><strong>5. The Newton-Raphson method is guaranteed
+to converge for every differentiable nonlinear function
+and every initial guess.</strong></p>
+
+<label class="option">
+<input type="radio" name="q5" value="true">
+True
+</label>
+
+<label class="option">
+<input type="radio" name="q5" value="false">
+False
+</label>
+<div id="feedback5" class="feedback"></div>
+</div>
+
+<button type="button" onclick="submitQuiz()">
+Submit Quiz
+</button>
+
+<button type="reset" class="reset" onclick="resetQuiz()">
+Reset Quiz
+</button>
+
+</form>
+
+<div id="quizResult" aria-live="polite"></div>
+</section>
+
+<!-- LEARNING RESOURCES -->
+<section>
+<h2>7. Learning Resources</h2>
+
+<ul>
+<li>B.S. Grewal, Higher Engineering Mathematics.</li>
+<li>Numerical Analysis textbooks covering root-finding methods.</li>
+<li>Classroom exercises and numerical problem-solving activities.</li>
+</ul>
+</section>
+
+<!-- SUMMARY -->
+<section>
+<h2>8. Summary</h2>
+
+<p>
+The Newton-Raphson method is an important numerical technique
+for solving nonlinear equations. It uses the derivative of
+a function to obtain successive approximations to a root.
+</p>
+
+<div class="formula">
+x(n+1) = x(n) - f(x(n)) / f'(x(n))
+</div>
+
+<p>
+Students should be able to formulate equations, differentiate,
+perform iterations, use the calculator and evaluate numerical
+accuracy.
+</p>
+</section>
+
+</div>
+
+<footer>
+<p>Newton-Raphson Interactive Learning Module</p>
+<p>Numerical Methods | Mathematics</p>
+</footer>
+
+<script>
+
+// NEWTON-RAPHSON CALCULATOR
+
+function calculate() {
+
+    const a = Number(document.getElementById("a").value);
+    const initial = Number(document.getElementById("x0").value);
+    const n = Number(document.getElementById("iterations").value);
+
+    const output = document.getElementById("calcResult");
+
+    if (!Number.isFinite(a) || !Number.isFinite(initial) ||
+        a <= 0 || initial <= 0) {
+        output.innerHTML =
+        "<p style='color:red'>Enter positive valid values for a and x0.</p>";
+        return;
+    }
+
+    let x = initial;
+    let html = "<table><tr><th>Iteration</th>" +
+               "<th>Approximation</th><th>f(x)</th></tr>";
+
+    html += "<tr><td>0</td><td>" + x.toFixed(8) +
+            "</td><td>" + (x*x-a).toExponential(4) + "</td></tr>";
+
+    for (let i = 1; i <= n; i++) {
+
+        x = 0.5 * (x + a/x);
+
+        if (!Number.isFinite(x)) {
+            output.innerHTML = "<p>Numerical calculation failed.</p>";
+            return;
+        }
+
+        html += "<tr><td>" + i + "</td><td>" +
+                x.toFixed(8) + "</td><td>" +
+                (x*x-a).toExponential(4) + "</td></tr>";
+    }
+
+    html += "</table>";
+
+    html += "<div class='result'>Approximate square root = " +
+            x.toFixed(8) + "</div>";
+
+    output.innerHTML = html;
+}
+
+function resetCalculator() {
+    document.getElementById("a").value = 2;
+    document.getElementById("x0").value = 1.5;
+    document.getElementById("iterations").value = 4;
+    document.getElementById("calcResult").innerHTML = "";
+}
+
+// QUIZ ASSESSMENT
+
+function submitQuiz() {
+
+    const answers = {
+        q1: "A",
+        q2: "A",
+        q3: "true",
+        q4: ["A", "B"],
+        q5: "false"
+    };
+
+    const explanations = {
+        q1: "The Newton-Raphson formula subtracts f(x)/f'(x).",
+        q2: "x1 = 2 - (1/4) = 1.75.",
+        q3: "The derivative determines the tangent slope.",
+        q4: "The method is iterative and requires a nonzero derivative at each update.",
+        q5: "Convergence depends on the function and initial approximation."
+    };
+
+    let score = 0;
+
+    for (let i = 1; i <= 5; i++) {
+
+        const feedback = document.getElementById("feedback" + i);
+        feedback.className = "feedback";
+
+        let correct = false;
+
+        if (i === 4) {
+
+            const selected = Array.from(
+                document.querySelectorAll(
+                    'input[name="q4"]:checked'
+                )
+            ).map(input => input.value);
+
+            correct =
+                selected.length === 2 &&
+                selected.includes("A") &&
+                selected.includes("B");
+
+        } else {
+
+            const selected = document.querySelector(
+                'input[name="q' + i + '"]:checked'
+            );
+
+            correct = selected &&
+                      selected.value === answers["q" + i];
+        }
+
+        if (correct) {
+            score++;
+            feedback.classList.add("correct");
+            feedback.innerHTML =
+                "Correct! " + explanations["q" + i];
+        } else {
+            feedback.classList.add("wrong");
+            feedback.innerHTML =
+                "Incorrect or unanswered. " + explanations["q" + i];
+        }
+    }
+
+    const percentage = (score / 5) * 100;
+
+    document.getElementById("quizResult").innerHTML =
+        "<div class='result'>" +
+        "Your Score: " + score + " / 5 (" +
+        percentage + "%)" +
+        "<br>" +
+        (score >= 4 ? "Excellent work!" :
+         score >= 3 ? "Good effort! Keep practising." :
+         "Please review the learning material and try again.") +
+        "</div>";
+
+}
+
+function resetQuiz() {
+
+    document.getElementById("quizResult").innerHTML = "";
+
+    for (let i = 1; i <= 5; i++) {
+        document.getElementById("feedback" + i).innerHTML = "";
+        document.getElementById("feedback" + i).className = "feedback";
+    }
+}
+
+</script>
+
+</body>
+</html>
